@@ -1,6 +1,6 @@
-// ==========================================
+// =========================================
 // 1. FUNGSI NAVIGASI ANTAR HALAMAN (SPA)
-// ==========================================
+// =========================================
 function gantiHalaman(idHalaman) {
     // Sembunyikan semua halaman terlebih dahulu
     const semuaHalaman = document.querySelectorAll('.halaman-app');
