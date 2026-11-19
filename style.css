@@ -1,0 +1,620 @@
+/* ==========================================
+   STYLE CSS GABUNGAN (style.css & style1.css)
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #769ad1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 90px;
+    transition: 0.4s ease;
+}
+
+/* Sistem Tampilan Halaman Tunggal */
+.halaman-app {
+    display: none;
+    width: 100%;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.halaman-app.aktif {
+    display: flex;
+}
+
+/* Navbar Atas */
+.main-header {
+    background-color: #ffffff;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    z-index: 999;
+    transition: 0.4s ease;
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1c1e21;
+}
+
+.main-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #65676b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main-nav a:hover, 
+.main-nav a.active {
+    color: #4169e1;
+}
+
+/* Kartu Profil Utama */
+.profile-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+.profile-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-right: 20px;
+    border-right: 1px solid #e4e6eb;
+}
+
+.profile-right {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.Profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.Foto-Profile {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #c1daca;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 15px;
+    transition: 0.4s ease;
+}
+
+.Foto-Profile:hover {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.Profile h1 {
+    font-size: 24px;
+    color: #1c1e21;
+    margin-bottom: 5px;
+}
+
+.Profile h2 {
+    color: #4169e1;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Jam Digital */
+.clock-container {
+    background: #f0f4ff;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    color: #333;
+}
+
+#clock {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4169e1;
+}
+
+#date {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+/* Biodata */
+.Biodata {
+    text-align: left;
+}
+
+.Biodata h2 {
+    font-size: 16px;
+    color: #050505;
+    margin-bottom: 6px;
+}
+
+.Biodata p {
+    font-size: 14px;
+    color: #65676b;
+    line-height: 1.5;
+}
+
+/* Sosial Media */
+.social-section {
+    text-align: left;
+}
+
+.social-section h3 {
+    font-size: 16px;
+    color: #252525;
+    margin-bottom: 3px;
+}
+
+.social-section p {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.sosial-media {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.social-icon {
+    font-size: 18px;
+}
+
+.arrow {
+    position: absolute;
+    right: 16px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+.tiktok {
+    background: linear-gradient(45deg, #111111, #343434);
+    border: 1px solid #555;
+}
+
+.github {
+    background: linear-gradient(45deg, #24292e, #454d56);
+}
+
+.project-btn {
+    background: linear-gradient(45deg, #2b5876, #4e4376);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.social-btn:hover .arrow {
+    transform: translate(3px, -2px);
+}
+
+/* Tombol Tambahan */
+.theme-button, .about-me-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-button {
+    border: none;
+    background: linear-gradient(45deg, #4169e1, #8a2be2);
+    color: white;
+    box-shadow: 0 4px 12px rgba(65, 105, 225, 0.3);
+}
+
+.about-me-btn {
+    border: 1px solid #4169e1;
+    background: transparent;
+    color: #4169e1;
+}
+
+.about-me-btn:hover {
+    background: #4169e1;
+    color: white;
+}
+
+.theme-button:hover {
+    transform: scale(1.03);
+}
+
+/* Form Pendaftaran Section Styling */
+.form-section {
+    background-color: #f4f4f4;
+    width: 100%;
+    max-width: 1000px;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    font-size: 24px;
+    color: black;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.section-desc {
+    font-size: 15px;
+    color: #555;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Layout Form 2 Kolom (Grid) */
+.custom-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.form-column-left,
+.form-column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label, .group-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #141010;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+textarea {
+    resize: vertical;
+    height: 90px;
+}
+
+.radio-group, .check-box {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.inline-label {
+    font-weight: normal !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button-group button[type="submit"] {
+    background-color: #007BFF;
+    color: white;
+}
+
+.button-group button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.button-group button[type="reset"] {
+    background-color: #6c757d;
+    color: white;
+}
+
+.button-group button[type="reset"]:hover {
+    background-color: #545b62;
+}
+
+/* Modal Popup */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #888;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+.modal-subtitle {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.project-card-item {
+    background: #f89fa40f;
+    border: 1px solid #e4e6eb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.project-tech {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.project-tech span {
+    font-size: 11px;
+    background: #e7f0ff;
+    color: #4169e1;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+}
+
+.project-links a {
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #4169e1;
+    background: #f0f4ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.skills-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.skills-badges span {
+    background-color: #f0f4ff;
+    color: #4169e1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121827 !important;
+}
+body.dark-mode .profile-card, 
+body.dark-mode .main-header, 
+body.dark-mode .form-section {
+    background-color: #202b40 !important;
+    color: white;
+    border-color: #444b60;
+}
+body.dark-mode .brand-title, 
+body.dark-mode .Profile h1, 
+body.dark-mode .Biodata h2, 
+body.dark-mode .social-section h3, 
+body.dark-mode .section-title, 
+body.dark-mode .form-group label, 
+body.dark-mode .group-label {
+    color: white !important;
+}
+body.dark-mode .main-nav a {
+    color: #b8c1d1;
+}
+body.dark-mode .Profile h2, 
+body.dark-mode #clock, 
+body.dark-mode .sosial-media a {
+    color: #7da5ff !important;
+}
+body.dark-mode .Biodata p, 
+body.dark-mode .social-section p, 
+body.dark-mode .section-desc {
+    color: #cbd5e1 !important;
+}
+body.dark-mode .clock-container {
+    background-color: #303d55 !important;
+}
+body.dark-mode .theme-button {
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+}
+body.dark-mode .modal-content {
+    background-color: #252a3a;
+    color: white;
+}
+body.dark-mode .project-card-item {
+    background: #343b50;
+    border-color: #444b60;
+}
+body.dark-mode .project-card-item h3 {
+    color: white;
+}
+body.dark-mode .project-card-item p, 
+body.dark-mode .modal-subtitle {
+    color: #c5c9d6;
+}
+body.dark-mode .project-tech span, 
+body.dark-mode .skills-badges span {
+    background: #1f293d;
+    color: #8daaff;
+}
+body.dark-mode input, 
+body.dark-mode select, 
+body.dark-mode textarea {
+    background-color: #171923;
+    color: white;
+    border-color: #444b60;
+}
+
+/* Responsive HP */
+@media (max-width: 680px) {
+    .profile-card {
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+    .profile-left {
+        border-right: none;
+        border-bottom: 1px solid #e4e6eb;
+        padding-right: 0;
+        padding-bottom: 20px;
+        width: 100%;
+    }
+    .profile-right {
+        width: 100%;
+    }
+    .custom-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
