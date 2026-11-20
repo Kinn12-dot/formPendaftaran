@@ -33,10 +33,116 @@ function gantiHalaman(idHalaman) {
 }
 
 // ==========================================
-// 2. EVENT LISTENER UTAMA SETELAH HALAMAN DIMUAT
+// 2. SISTEM NOTIFIKASI & MANAJEMEN DATA
+// ==========================================
+
+// Sistem Notifikasi Toast
+function tampilkanNotifikasi(pesan, tipe = 'sukses') {
+    let notifEl = document.getElementById('appNotification');
+    if (!notifEl) {
+        notifEl = document.createElement('div');
+        notifEl.id = 'appNotification';
+        notifEl.style.cssText = `
+            position: fixed; bottom: 20px; right: 20px; 
+            padding: 12px 20px; border-radius: 8px; color: #fff; 
+            font-weight: bold; z-index: 9999; transition: opacity 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        `;
+        document.body.appendChild(notifEl);
+    }
+
+    notifEl.style.backgroundColor = tipe === 'sukses' ? '#2ecc71' : '#e74c3c';
+    notifEl.textContent = pesan;
+    notifEl.style.opacity = '1';
+
+    setTimeout(() => {
+        notifEl.style.opacity = '0';
+    }, 3000);
+}
+
+// Variabel Array & JSON.parse untuk mengambil data dari localStorage
+let daftarPendaftaran = JSON.parse(localStorage.getItem('dataPendaftaran')) || [];
+
+// Fungsi Menampilkan Data ke Halaman HTML (Render)
+function renderDaftarPendaftaran() {
+    const wadahList = document.getElementById('listPendaftaran');
+    if (!wadahList) return;
+
+    wadahList.innerHTML = "";
+
+    if (daftarPendaftaran.length === 0) {
+        wadahList.innerHTML = "<p>Belum ada data pendaftaran.</p>";
+        return;
+    }
+
+    daftarPendaftaran.forEach((item) => {
+        const card = document.createElement('div');
+        card.style.cssText = "border: 1px solid #ccc; padding: 10px; margin-bottom: 8px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;";
+        card.innerHTML = `
+            <div>
+                <strong>${item.nama}</strong> (${item.email})<br>
+                <small>Terdaftar: ${item.tanggal}</small>
+            </div>
+            <button onclick="hapusPendaftaran(${item.id})" style="background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                Hapus
+            </button>
+        `;
+        wadahList.appendChild(card);
+    });
+}
+
+// Fungsi Tambah Data (Objek & Array + JSON.stringify)
+function tambahPendaftaran(nama, email) {
+    const dataBaru = {
+        id: Date.now(),
+        nama: nama,
+        email: email,
+        tanggal: new Date().toLocaleDateString('id-ID')
+    };
+
+    daftarPendaftaran.push(dataBaru);
+    localStorage.setItem('dataPendaftaran', JSON.stringify(daftarPendaftaran));
+    
+    tampilkanNotifikasi("Data berhasil ditambahkan!", "sukses");
+    renderDaftarPendaftaran();
+}
+
+// Fungsi Hapus Data dengan Dialog Konfirmasi (confirm)
+function hapusPendaftaran(id) {
+    const konfirmasi = confirm("Apakah Anda yakin ingin menghapus data ini?");
+    
+    if (konfirmasi) {
+        daftarPendaftaran = daftarPendaftaran.filter(item => item.id !== id);
+        localStorage.setItem('dataPendaftaran', JSON.stringify(daftarPendaftaran));
+        
+        tampilkanNotifikasi("Data berhasil dihapus!", "sukses");
+        renderDaftarPendaftaran();
+    } else {
+        tampilkanNotifikasi("Penghapusan dibatalkan.", "gagal");
+    }
+}
+
+// ==========================================
+// 3. EVENT LISTENER UTAMA SETELAH HALAMAN DIMUAT
 // ==========================================
 document.addEventListener("DOMContentLoaded", function () {
-    
+let formatlogin = 'anda sedang masuk ke halaman web';
+
+if (formatlogin != null) {
+    formatlogin = 'sudah masuk';
+} else {
+    formatlogin = 'belum masuk';
+}
+
+    console.log(`sudah masuk: ${formatlogin}`);
+
+    alert(
+        `selamat datang di halaman web saya, ${formatlogin}.`
+    );
+
+    // Memunculkan notifikasi dengan teks "login kembali"
+    tampilkanNotifikasi("login kembali", "gagal");
+
     // ------------------------------------------
     // JAM DIGITAL WIB
     // ------------------------------------------
@@ -91,7 +197,6 @@ document.addEventListener("DOMContentLoaded", function () {
         closeBtn.addEventListener("click", () => modal.style.display = "none");
     }
 
-    // Tutup modal otomatis saat pengguna mengklik area luar kotak modal
     window.addEventListener("click", function (event) {
         if (event.target === modal) modal.style.display = "none";
         if (event.target === aboutModal) aboutModal.style.display = "none";
@@ -153,4 +258,25 @@ document.addEventListener("DOMContentLoaded", function () {
             updateButton();
         });
     }
+
+    // ------------------------------------------
+    // INISIALISASI FORM PENDAFTARAN
+    // ------------------------------------------
+    const formPendaftaran = document.getElementById("formPendaftaran");
+    if (formPendaftaran) {
+        formPendaftaran.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const inputNama = document.getElementById("inputNama");
+            const inputEmail = document.getElementById("inputEmail");
+
+            if (inputNama && inputEmail && inputNama.value.trim() !== "" && inputEmail.value.trim() !== "") {
+                tambahPendaftaran(inputNama.value.trim(), inputEmail.value.trim());
+                formPendaftaran.reset();
+            } else {
+                tampilkanNotifikasi("Harap isi nama dan email!", "gagal");
+            }
+        });
+    }
+
+    renderDaftarPendaftaran();
 });
