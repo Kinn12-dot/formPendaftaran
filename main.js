@@ -2,7 +2,6 @@
 // 1. FUNGSI NAVIGASI ANTAR HALAMAN (SPA)
 // =========================================
 function gantiHalaman(idHalaman) {
-    // Sembunyikan semua halaman terlebih dahulu
     const semuaHalaman = document.querySelectorAll('.halaman-app');
     semuaHalaman.forEach(hal => {
         hal.classList.remove('aktif');
@@ -14,7 +13,6 @@ function gantiHalaman(idHalaman) {
         halamanTujuan.classList.add('aktif');
     }
 
-    // Atur status tombol menu aktif di navbar atas
     const navBeranda = document.getElementById('navBeranda');
     const navProfil = document.getElementById('navProfil');
     const navPendaftaran = document.getElementById('navPendaftaran');
@@ -23,7 +21,7 @@ function gantiHalaman(idHalaman) {
     if (navProfil) navProfil.classList.remove('active');
     if (navPendaftaran) navPendaftaran.classList.remove('active');
 
-    if (idHalaman === 'halamanBeranda' && navBeranda) {
+    if (idHalaman === 'halamanProfil' && navBeranda) {
         navBeranda.classList.add('active');
     } else if (idHalaman === 'halamanProfil' && navProfil) {
         navProfil.classList.add('active');
@@ -126,19 +124,21 @@ function hapusPendaftaran(id) {
 // 3. EVENT LISTENER UTAMA SETELAH HALAMAN DIMUAT
 // ==========================================
 document.addEventListener("DOMContentLoaded", function () {
-let formatlogin = 'anda sedang masuk ke halaman web';
+    let formatlogin = 'anda sedang masuk ke halaman web';
 
-if (formatlogin != null) {
-    formatlogin = 'sudah masuk';
-} else {
-    formatlogin = 'belum masuk';
-}
+    if (formatlogin != null) {
+        formatlogin = 'sudah masuk';
+    } else {
+        formatlogin = 'belum masuk';
+    }
 
     console.log(`sudah masuk: ${formatlogin}`);
 
-    alert(
-        `selamat datang di halaman web saya, ${formatlogin}.`
-    );
+    // Set agar Halaman Pendaftaran muncul pertama kali saat website dibuka
+    gantiHalaman('halamanPendaftaran');
+    renderDaftarPendaftaran();
+
+    alert(`selamat datang di halaman web saya, ${formatlogin}.`);
 
     // Memunculkan notifikasi dengan teks "login kembali"
     tampilkanNotifikasi("login kembali", "gagal");
@@ -277,6 +277,4 @@ if (formatlogin != null) {
             }
         });
     }
-
-    renderDaftarPendaftaran();
 });
