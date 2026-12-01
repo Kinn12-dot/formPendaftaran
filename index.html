@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <!-- Menghubungkan ke file CSS Eksternal -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- NAVBAR ATAS -->
@@ -14,21 +16,22 @@
         <div class="header-container">
             <h1 class="brand-title">SMK Bakti Nusantara 666</h1>
             <nav class="main-nav">
-                <a onclick="gantiHalaman('halamanProfil')" id="navBeranda" class="active">Beranda</a>
+                <a onclick="gantiHalaman('halamanProfil')" id="navBeranda">Beranda</a>
                 <a onclick="gantiHalaman('halamanProfil')" id="navProfil">Profil</a>
-                <a onclick="gantiHalaman('halamanPendaftaran')" id="navPendaftaran">Pendaftaran</a>
+                <a onclick="gantiHalaman('halamanPendaftaran')" id="navPendaftaran" class="active">Pendaftaran</a>
             </nav>
         </div>
     </header>
 
     <!-- ================= HALAMAN 1: PROFIL ================= -->
-    <div id="halamanProfil" class="halaman-app aktif">
+    <div id="halamanProfil" class="halaman-app">
         <div class="profile-card">
             <!-- KOLOM KIRI -->
             <div class="profile-left">
                 <div class="Profile">
                     <!-- Ubah 'images sad.jpeg' dengan nama file foto Anda -->
-                    <img src="images sad.jpeg" alt="Foto Profil" class="Foto-Profile" onerror="this.src='https://via.placeholder.com/130'">
+                    <img src="images sad.jpeg" alt="Foto Profil" class="Foto-Profile"
+                        onerror="this.src='https://via.placeholder.com/130'">
                     <h1 id="typing-title"></h1>
                     <h2>Deskripsi singkat tentang diri saya.</h2>
                 </div>
@@ -60,13 +63,15 @@
                     <p>Let's connect with me!</p>
 
                     <div class="sosial-media">
-                        <a href="https://www.instagram.com/qinnn806?obrf=d2E4OG5hYjNtN3hy" target="_blank" class="social-btn instagram">
+                        <a href="https://www.instagram.com/qinnn806?obrf=d2E4OG5hYjNtN3hy" target="_blank"
+                            class="social-btn instagram">
                             <span class="social-icon">📸</span>
                             <span>Instagram</span>
                             <span class="arrow">↗</span>
                         </a>
 
-                        <a href="https://www.tiktok.com/@qinnnnn06?_r=1&_t=ZS-9AmzW6Vywoo" target="_blank" class="social-btn tiktok">
+                        <a href="https://www.tiktok.com/@qinnnnn06?_r=1&_t=ZS-9AmzW6Vywoo" target="_blank"
+                            class="social-btn tiktok">
                             <span class="social-icon">♪</span>
                             <span>TikTok</span>
                             <span class="arrow">↗</span>
@@ -79,7 +84,8 @@
                         </a>
                     </div>
 
-                    <button id="openProjectBtn" class="social-btn project-btn" style="margin-top: 12px; border: none; cursor: pointer;">
+                    <button id="openProjectBtn" class="social-btn project-btn"
+                        style="margin-top: 12px; border: none; cursor: pointer;">
                         <span class="social-icon">📂</span>
                         <span>Lihat Proyek Saya</span>
                         <span class="arrow">↗</span>
@@ -90,7 +96,7 @@
     </div>
 
     <!-- ================= HALAMAN 2: PENDAFTARAN ================= -->
-    <div id="halamanPendaftaran" class="halaman-app">
+    <div id="halamanPendaftaran" class="halaman-app aktif">
         <section class="form-section">
             <h2 class="section-title">Form Pendaftaran Siswa Baru</h2>
             <p class="section-desc">
@@ -98,7 +104,7 @@
             </p>
 
             <form onsubmit="event.preventDefault(); alert('Pendaftaran berhasil disubmit!');" class="custom-form">
-                
+
                 <!-- KOLOM KIRI -->
                 <div class="form-column-left">
                     <div class="form-group">
@@ -113,7 +119,8 @@
 
                     <div class="form-group">
                         <label for="password">Password:</label>
-                        <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" minlength="8" required>
+                        <input type="password" id="password" name="password" placeholder="Minimal 8 karakter"
+                            minlength="8" required>
                     </div>
 
                     <div class="form-group">
@@ -180,7 +187,7 @@
             <span id="closeModal" class="close-btn">&times;</span>
             <h2>Daftar Proyek Saya</h2>
             <p class="modal-subtitle">Beberapa karya aplikasi web yang pernah saya buat.</p>
-            
+
             <div class="project-grid">
                 <div class="project-card-item">
                     <h3>Landing Page E-Commerce</h3>
@@ -228,12 +235,14 @@
 
                 <div class="about-section-item">
                     <h3>🎯 Minat & Fokus</h3>
-                    <p>Berfokus pada pengembangan Front-End Web Development yang modern, efisien, dan memiliki antarmuka yang ramah pengguna (User-Friendly).</p>
+                    <p>Berfokus pada pengembangan Front-End Web Development yang modern, efisien, dan memiliki antarmuka
+                        yang ramah pengguna (User-Friendly).</p>
                 </div>
 
                 <div class="about-section-item">
                     <h3>🎨 Hobi & Aktivitas</h3>
-                    <p>Koding, mengeksplorasi desain UI/UX baru, serta mempelajari teknologi pemrograman web terbaru.</p>
+                    <p>Koding, mengeksplorasi desain UI/UX baru, serta mempelajari teknologi pemrograman web terbaru.
+                    </p>
                 </div>
             </div>
         </div>
@@ -242,4 +251,5 @@
     <!-- Menghubungkan ke file JavaScript Eksternal -->
     <script src="main.js"></script>
 </body>
+
 </html>
